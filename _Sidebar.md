@@ -1,4 +1,5 @@
 # Tutorials
+- [Configuring Blur](Configuration)
 - [Extension methods](Extensions)
 - [The `BlurVisitor` class](BlurVisitor)
 - [The `Mixin` attribute](Mixin)
