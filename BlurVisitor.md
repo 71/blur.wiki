@@ -5,7 +5,7 @@ Simply override any of its methods to edit it.
 
 ### Example
 ```csharp
-public class RunnerVisitor : BlurVisitor
+public class MeanVisitor : BlurVisitor
 {
     public override int Priority => 900;
 
