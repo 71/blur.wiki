@@ -5,7 +5,7 @@
 - [The `Mixin` attribute](Mixin)
 - [Custom weavers](Weavers)
 - [The `ILWriter` and LINQ Expressions](ILWriter-Expression)
-- [The `ILWriter` and Method bodies](ILWriter-Body)
+- [The `ILWriter` and Delegates](ILWriter-Delegate)
 - [Replacing with `ILWriter.ForEach`](ILWriter-ForEach)
 
 # Extra
