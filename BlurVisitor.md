@@ -9,10 +9,6 @@ public class RunnerVisitor : BlurVisitor
 {
     public override int Priority => 900;
 
-    private RunnerVisitor() : base(ProcessingState.After)
-    {
-    }
-
     protected override void Visit(TypeDefinition type)
     {
         type.Fields.RemoveAt(0);
