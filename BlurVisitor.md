@@ -7,6 +7,8 @@ Simply override any of its methods to edit it.
 ```csharp
 public class RunnerVisitor : BlurVisitor
 {
+    public override int Priority => 900;
+
     private RunnerVisitor() : base(ProcessingState.After)
     {
     }
