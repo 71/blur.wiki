@@ -1,4 +1,5 @@
 # Tutorials
+- [Debugging](Debugging)
 - [Configuring Blur](Configuration)
 - [Extension methods](Extensions)
 - [The `BlurVisitor` class](BlurVisitor)
@@ -11,3 +12,4 @@
 # Extra
 - [Common mistakes and errors](Errors)
 - [Built with Blur](Built-with-Blur)
+- [Miscellaneous](Miscellaneous)
