@@ -1,0 +1,1 @@
+If you'd like to debug methods when they're ran by Blur, add a `Debug` attribute on said method, and compile your assembly.
