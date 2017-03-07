@@ -9,13 +9,13 @@ public sealed class NotNullAttribute : Attribute, IParameterWeaver
 {
     public void Apply(ParameterDefinition parameter, MethodDefinition method)
     {
-        if (!method.HasBody)
-            throw new Exception("The NotNull attribute can only be set on parameters of a method that declares a body.");
+        if (method.IsExternal())
+            throw new Exception("The NotNull attribute can only be set on parameters of a non-external methods.");
         if (parameter.ParameterType.IsValueType)
-            throw new Exception("The NotNull attribute can only be set on reference parameters.");
+            throw new Exception("The NotNull attribute can only be set on non-value-type parameters.");
 
         method.Write().ToStart()
-              .LoadArg(parameter.Sequence)
+              .LoadArg(parameter)
               .IfNull()
                   .Throw<ArgumentNullException>(parameter.Name)
               .End();
@@ -27,14 +27,17 @@ A weaver can also mark different members.
 
 ```csharp
 [AttributeUsage(AttributeTargets.Field | AttributeTargets.Property)]
-public class ExampleAttribute : Attribute, IPropertyWeaver, IFieldWeaver
+public class ExampleAttribute : Attribute, IPropertyWeaver, IMethodWeaver
 {
     public void Apply(PropertyDefinition property)
     {
+        this.Apply(property.GetMethod);
+        this.Apply(property.SetMethod);
     }
 
-    public void Apply(FieldDefinition field)
+    public void Apply(MethodDefinition method)
     {
+        // Do something magical...
     }
 }
 ```
